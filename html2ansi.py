@@ -9,22 +9,38 @@ def convert(text):
         "</blockquote>": "",
         "<br>": r"\n",
         '<span style="color:green;">': "\033[32m",
+        '<span style="color: #47A">': "\033[32m",
         "</span>": "\033[0m",
         '<i>': "\033[3m",
         "</i>": "\033[0m",
+        "<b>": "\033[1m",
+        "</b>": "\033[0m",
+        "<strong>": "\033[1m",
+        "</strong>": "\033[0m",
+        "<hr/>": r"\n",
+        "<p>": r"\n",
+        "</p>": "",
     }
 
     for html, ansi in convert_dict.items():
         text = text.replace(html, ansi)
 
+    # Bare or unknown <span>/table tags carry no ANSI equivalent
+    text = re.sub(r'<span[^>]*>', '', text)
+    
+    text = re.sub(r'</?table[^>]*>', r'\n', text)
+    text = re.sub(r'</?tr[^>]*>', r'\n', text)
+    text = re.sub(r'</?td[^>]*>', ' ', text)
+
     # Replace an HTML link tag with ANSI-escaped underlined blue text
     def convert_link(match):
-        a_tag = match.group(1)
-        text_inner = match.group(2)
+        text_inner = match.group(1)
         return f"\033[4;34m{text_inner}\033[0m"
 
     # Replace all HTML anchor tags with ANSI-escaped text
-    text = re.sub(r'<a\s+href="([^"]*)">([^<]*)</a>', convert_link, text)
+    text = re.sub(r'<a\s+href="([^"]*)">(.*?)</a>', convert_link, text, flags=re.DOTALL)
+    # Strip remaining unmatched tags
+    text = re.sub(r'<[^>]+>', '', text)
 
     return text
 
