@@ -1,5 +1,5 @@
 #!/bin/bash
-# Authors: GPT-4o mini🧙‍♂️, scillidan🤡
+# Authors: GPT-4o mini🧙, scillidan🤡
 
 awk '
 BEGIN { RS=""; FS="\n"; count=0 }  # RS="" means paragraph mode, FS="\n" splits lines
