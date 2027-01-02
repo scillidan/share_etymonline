@@ -1,0 +1,1 @@
+Online Etymology Dictionary | Copyright © Douglas Harper / etymonline.com | Source: online HTML scrape of etymonline.com (see export manifest source_base_url and version for exact origin/snapshot) | For personal offline use and review only; no explicit redistribution license.
