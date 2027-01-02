@@ -86,3 +86,15 @@ V=$(cat download/.version); uv run scripts/gen_tabfile.py "download/etymonline-$
 # Re-generate the ANSI Tabfile and check it plus source consistency against the HTML Tabfile.
 uv run scripts/gen_tabfile_ansi.py "data/etymonline-$V.txt" "data/etymonline-$V-ansi.txt" && uv run scripts/check_tabfile_ansi.py "data/etymonline-$V-ansi.txt" "data/etymonline-$V.txt"
 ```
+
+### Online prototype (parallel to FireDict, local use only)
+
+`scripts/sync_online.py` scrapes `etymonline.com` via Playwright into SQLite `entry_html`, exports a deterministic versioned raw Tabfile (`w<count>-<hash12>`), and `scripts/gen_online.sh` packages it without touching `sync.sh`/`gen.sh` or publishing releases. Packages are named `etymonline-online-<version>-*` and use `data/description_online.md`. For local personal review only (Cloudflare blocks automated live HTML requests from unverified sessions; Wayback replay exports are marked with their `source_base_url` and are not live-latest data). See `uv run scripts/sync_online.py --help` and `just gen-online --help` for options, and pass `--audit` to `scripts/gen_tabfile_online.py` for the reviewed text-rule summary.
+
+```sh
+uv run scripts/sync_online.py import-sitemap
+uv run scripts/sync_online.py fetch --words sample-words.txt --limit 50
+uv run scripts/sync_online.py export
+V=$(ls download/etymonline-online-*.manifest.json | head -1 | sed -E 's/.*etymonline-online-(.*)\.manifest\.json/\1/')
+just gen-online --version "$V"
+```

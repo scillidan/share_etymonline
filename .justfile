@@ -11,7 +11,12 @@ sync *args:
 gen *args:
     @bash scripts/gen.sh "$@"
 
+[doc('build local packages from an online export (for personal offline review)')]
+gen-online *args:
+    @bash scripts/gen_online.sh "$@"
+
 [doc('run static checks and etymonline content checks')]
 check:
     @mise exec -- hk check --all
     @uv run scripts/check_etymonline.py
+    @uv run scripts/check_online.py

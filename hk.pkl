@@ -9,7 +9,8 @@ exclude = List(
   "dist/**",
   ".venv/**",
   ".ruff_cache/**",
-  "**/__pycache__/**"
+  "**/__pycache__/**",
+  "scripts/fixtures/**"
 )
 
 local binary_excludes = List("*.png", "*.jpg", "*.ico", "*.zip", "*.slob")
